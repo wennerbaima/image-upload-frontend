@@ -17,19 +17,6 @@ O projeto demonstra integração entre múltiplos serviços AWS utilizando boas 
 
 # 📌 Visão Geral
 
-Este projeto fornece uma interface web moderna para upload e processamento de imagens utilizando:
-
-- Amazon CloudFront
-- Amazon S3
-- Amazon Cognito
-- API Gateway
-- AWS Lambda
-- GitHub Actions (CI/CD)
-
----
-
-# 🏗️ Fluxo da Aplicação
-
 ```text
 Usuário
    |
@@ -42,39 +29,47 @@ Cognito Authentication
 Backend Serverless
 ```
 
+1. Usuário acessa a aplicação pelo navegador
+2. CloudFront verifica se o conteúdo está em cache
+3. Se estiver, retorna para o usuário (baixa latência). Se não, busca no S3
+4. A aplicação React se comunica com o Cognito para autenticação
+5. Após a autenticação, o frontend consome o backend para realizar upload e processamento da imagem
+
 ---
 
 # ⚙️ Tecnologias Utilizadas
 
-- React
-- Vite
-- Axios
-- react-oidc-context
-
 - Amazon CloudFront
 - Amazon S3
 - Amazon Cognito
-- API Gateway
+- Amazon API Gateway
 - AWS Lambda
-
+- AWS IAM
 - GitHub Actions
+- React + axios + react-oidc-context
 
 ---
 
-# ✨ Funcionalidades
+# 🏗️ Funcionalidades
+
+## ✅ CDN Global
+
+- Distribuição via Amazon CloudFront
+- Cache global
+- HTTPS automático
+
+---
 
 ## ✅ Frontend React SPA
 
 - Interface moderna para upload de imagens
 - Integração com API Gateway
-- Login/logout via Cognito
 
----
+Arquivos estáticos do React são armazenados em:
 
-## ✅ Upload Seguro
-
-- Upload realizado através de Presigned URLs
-- Sem exposição de credenciais AWS no frontend
+```text
+wenner-image-frontend 
+```
 
 ---
 
@@ -86,11 +81,10 @@ Backend Serverless
 
 ---
 
-## ✅ CDN Global
+## ✅ Upload Seguro
 
-- Distribuição via Amazon CloudFront
-- Cache global
-- HTTPS automático
+- Upload realizado através de Presigned URLs
+- Sem exposição de credenciais AWS no frontend
 
 ---
 
@@ -143,6 +137,7 @@ aws-image-upload-frontend/
 │   ├── login-cognito.png
 │   ├── upload-imagem.png
 │   ├── cloudfront.png
+│   ├── s3.png
 │   └── github-actions.png
 │
 ├── src/
@@ -163,6 +158,18 @@ aws-image-upload-frontend/
 
 # 📸 Screenshots
 
+## CloudFront Distribution
+
+![CloudFront Distribution](screenshots/cloudfront.png)
+
+---
+
+## S3 Bucket
+
+![S3 Bucket](screenshots/s3.png)
+
+---
+
 ## Login Cognito
 
 ![Login Cognito](screenshots/login-cognito.png)
@@ -175,12 +182,6 @@ aws-image-upload-frontend/
 
 ---
 
-## CloudFront Distribution
-
-![CloudFront Distribution](screenshots/cloudfront.png)
-
----
-
 ## GitHub Actions
 
 ![GitHub Actions](screenshots/github-actions.png)
@@ -190,10 +191,10 @@ aws-image-upload-frontend/
 # 🔐 Segurança
 
 - HTTPS
+- CloudFront CDN
 - Cognito Authentication
 - JWT Tokens
 - Presigned URLs
-- CloudFront CDN
 
 ---
 
@@ -209,7 +210,7 @@ aws-image-upload-frontend/
 
 ---
 
-# 🎯 Projeto Relacionado
+# ✨ Projeto Relacionado
 
 Backend Serverless:
 ```text
@@ -232,9 +233,3 @@ aws-image-processing-backend
 # 👨‍💻 Autor
 
 Wenner Baima Muniz
-
----
-
-# 📄 Licença
-
-MIT

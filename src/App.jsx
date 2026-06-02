@@ -78,38 +78,60 @@ function App() {
     )
   }
   return (
+  <div className="page">
+
     <div className="container">
 
-      <button onClick={handleLogout}>
-        Logout
-      </button>
+      <div className="header">
+        <button
+          className="logout-button"
+          onClick=""
+        >
+          Logout
+        </button>
+      </div>
 
-      <h1>Serverless Image Upload</h1>
+      <h1>☁️ Serverless Image Upload</h1>
 
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => setFile(e.target.files[0])}
-      />
+      <div className="upload-section">
 
-      <button
-        onClick={handleUpload}
-        disabled={loading}
-      >
-        {loading ? 'Enviando...' : 'Upload'}
-      </button>
-
-      {message && (
-        <p>{message}</p>
-      )}
-
-      {file && (
-        <img
-          src={URL.createObjectURL(file)}
-          alt="preview"
-          className="preview"
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setFile(e.target.files[0])}
         />
-      )}
+
+        {file && (
+          <span className="filename">
+            {file.name}
+          </span>
+        )}
+
+        <button
+          className="upload-button"
+          onClick={handleUpload}
+          disabled={loading}
+        >
+          {loading ? 'Enviando...' : 'Upload'}
+        </button>
+
+        </div>
+
+        {message && (
+          <p className="message">
+            {message}
+          </p>
+        )}
+
+        {file && (
+          <img
+            src={URL.createObjectURL(file)}
+            alt="preview"
+            className="preview"
+          />
+        )}
+
+      </div>
 
     </div>
   )
